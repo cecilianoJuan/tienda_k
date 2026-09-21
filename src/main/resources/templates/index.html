@@ -1,39 +1,14 @@
 <!DOCTYPE html>
 <!-- Mi primera página HTML -->
 <html>
-    <head>
-        <title>TechShop</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link href="/css/estilos.css" rel="stylesheet" type="text/css"/>
-    </head>
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    
     <body>
+        <header th:replace="~{general/fragmentos :: header}"></header>
         
-        <header>
-            <nav>
-                <a class="logo nav-link" href="/">TechShop</a>
-                <ul class="nav-menu">
-                    <li class="nav-menu-item"><a class="nav-link menu-item" href="/ejemplo2">Mis Autos</a></li>
-                    <li class="nav-menu-item"><a class="nav-link menu-item" href="/multimedia">Multimedia</a></li>
-                    <li class="nav-menu-item"><a class="nav-link menu-item" href="/iframes">iFrames</a></li>
-                </ul>
-            </nav>
-        </header>
         
-        <!-- Encabezado de nivel 1-->
         
-        <aside>
-            <h1 style="text-align: center; background-color: blue; color: #ffffff">Su tienda en línea</h1>
-            <p>El lugar donde encontrará los mejores precios del mercado</p>
-        </aside>
-        <section>
-            <h2>El producto del mes</h2>
-            <p>Impresora EcoTank 550</p>
-        </section>
-            <footer>
-                Todos los derechos reservados
-            </footer>
-
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
         
     </body>
 </html>
