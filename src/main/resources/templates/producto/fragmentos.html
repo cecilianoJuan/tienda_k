@@ -33,7 +33,7 @@
                         <div class="mb-3">
                             <label for="productoCategoria">
                                 [[#{producto.categoria}]]</label>
-                            <select id="productoIdCategoria" name="idCategoria"
+                            <select id="productoCategoria" name="categoria.idCategoria"
                                     class="form-select" required>
                                 <option th:each="c : ${categorias}"
                                     th:value="${c.idCategoria}">[[${c.descripcion}]]</option>
@@ -125,7 +125,7 @@
                                     <td class="text-center">[[${c.existencias}]]</td>
                                     <td class="text-end">[[${#numbers.formatCurrency(c.existencias*c.precio)}]]</td>
                                     <td><img th:if="${c.rutaImagen != null}" th:src="${c.rutaImagen}" alt="Imagen de categoría" height="75"/></td>
-                                    <td>[[${c.idCategoria}]]</td>
+                                    <td>[[${c.categoria.descripcion}]]</td>
                                     <td th:text="${c.activo} ? #{producto.estado.activa} : #{producto.estado.inactiva}"></td>
                                     <td sec:authorize="hasRole('ROLE_ADMIN')">
                                         <button type="button" class="btn btn-danger"
@@ -141,7 +141,7 @@
                                                 data-modo="editar"
                                                 th:data-titulo="#{accion.actualizar}"
                                                 th:data-id="${c.idProducto}"
-                                                th:data-categoria-id="${c.idCategoria}"
+                                                th:data-categoria-id="${c.categoria.idCategoria}"
                                                 th:data-descripcion="${c.descripcion}"
                                                 th:data-detalle="${c.detalle}"
                                                 th:data-precio="${c.precio}"
