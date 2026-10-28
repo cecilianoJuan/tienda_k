@@ -73,8 +73,22 @@ public class ProductoService {
         
     }
     
+    // Se llama al método del repositorio para consultas derivadas
+    @Transactional(readOnly=true)
+    public List<Producto> consultaDerivada(double precioInf, double precioSup) {
+        return productoRepository.findByPrecioBetweenOrderByPrecioAsc(precioInf, precioSup);
+    }
     
+    // Se llama al método del repositorio para consultas derivadas
+    @Transactional(readOnly=true)
+    public List<Producto> consultaJPQL(double precioInf, double precioSup) {
+        return productoRepository.consultaJPQL(precioInf, precioSup);
+    }
     
-    
+    // Se llama al método del repositorio para consultas SQL
+    @Transactional(readOnly=true)
+    public List<Producto> consultaSQL(double precioInf, double precioSup) {
+        return productoRepository.consultaSQL(precioInf, precioSup);
+    }
     
 }
