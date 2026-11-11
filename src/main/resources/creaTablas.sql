@@ -267,3 +267,5 @@ INSERT INTO constante (atributo,valor) VALUES
 ('app.paypal.cancel-url','/paypal/pago_cancel'),
 ('app.paypal.cancel-error','/paypal/pago_error'),
 ('app.paypal.cancel-success','/paypal/pago_success');
+
+commit;
