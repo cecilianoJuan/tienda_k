@@ -29,5 +29,8 @@ public interface ProductoRepository extends JpaRepository<Producto, Integer> {
             value="SELECT * from producto p WHERE p.precio BETWEEN :precioInf AND :precioSup ORDER by p.precio ASC")
     public List<Producto> consultaSQL(@Param("precioInf") double precioInf, @Param("precioSup") double precioSup);
 
+    // Práctica #2
+    @Query(value = "SELECT p FROM Producto p WHERE p.existencias BETWEEN :existenciasInf AND :existenciasSup ORDER BY p.existencias ASC")
+    public List<Producto> consultaExistenciasJPQL(@Param("existenciasInf") int existenciasInf, @Param("existenciasSup") int existenciasSup);
     
 }

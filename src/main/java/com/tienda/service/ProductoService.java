@@ -91,4 +91,11 @@ public class ProductoService {
         return productoRepository.consultaSQL(precioInf, precioSup);
     }
     
+    
+    // Práctica #2:
+    @Transactional(readOnly = true)
+    public List<Producto> consultaExistencias(int existenciasInf, int existenciasSup) {
+        return productoRepository.consultaExistenciasJPQL(existenciasInf, existenciasSup);
+    }
+    
 }

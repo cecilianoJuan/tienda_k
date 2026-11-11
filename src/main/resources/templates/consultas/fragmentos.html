@@ -74,13 +74,44 @@
     
 </section>
 
-<!-- fragmento #3 para mostrar los tres formularios de consulta -->
+<!-- fragmento #3 para mostrar los formularios de consulta -->
 <section th:fragment="consultas" class="row row-cols-4 p-2">
     
     <div th:replace="~{consultas/fragmentos :: formConsulta('primary', #{consultas.derivadas}, '/consultas/consultaDerivada')}"></div>
     <div th:replace="~{consultas/fragmentos :: formConsulta('warning', #{consultas.jpql}, '/consultas/consultaJPQL')}"></div>
     <div th:replace="~{consultas/fragmentos :: formConsulta('success', #{consultas.sql}, '/consultas/consultaSQL')}"></div>
-    <div class='card'><h5>Acá va su práctica #2</h5></div>
+    
+    <!-- Práctica #2 -->
+    <div>
+        <form method="post" th:action="@{/consultas/consultaPractica}" class="was-validated">
+            <div class="card p-2">
+                <div class="card-header text-center text-white bg-danger">
+                    <h5>[[#{consultas.practica2}]]</h5>
+                </div>
+                
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label>[[#{consultas.existencias.inferior}]]</label>
+                        <input type="number" name="existenciasInf"
+                               th:value="${existenciasInf}"
+                               class="form-control" min="0" required/>
+                    </div>    
+                    <div class="mb-3">
+                        <label>[[#{consultas.existencias.superior}]]</label>
+                        <input type="number" name="existenciasSup"
+                               th:value="${existenciasSup}"
+                               class="form-control" min="0" required/>
+                    </div>  
+                </div>
+                
+                <div class="card-footer text-center">
+                    <button type="submit" class="btn text-white btn-danger">
+                        <i class="fa-solid fa-boxes-stacked"></i> [[#{consultas.practica2}]]
+                    </button>    
+                </div>
+            </div>
+        </form>
+    </div>
 </section>
 
 <!-- fragmento #4 para mostrar el formulario 'factorizado' -->
