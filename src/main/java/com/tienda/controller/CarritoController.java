@@ -4,9 +4,11 @@ import com.tienda.model.Item;
 import com.tienda.model.Factura;
 import com.tienda.model.Usuario;
 import com.tienda.service.CarritoService;
+import com.tienda.service.ConstanteService;
 import com.tienda.service.FacturaService;
 import com.tienda.service.UsuarioService;
 import jakarta.servlet.http.HttpSession;
+import java.math.BigDecimal;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
@@ -24,7 +26,8 @@ public class CarritoController {
     private final CarritoService carritoService;
     private final UsuarioService usuarioService;
     private final FacturaService facturaService;
-
+    private final ConstanteService constanteService;
+    
     // --- 1. MOSTRAR EL CARRITO ---
     @GetMapping("/carrito/listado")
     public String listado(HttpSession session, Model model) {
@@ -55,7 +58,10 @@ public class CarritoController {
             carritoService.guardarCarrito(session, carrito);
 
             // 4. Recalcular y actualizar el Model con los datos necesarios
-            model.addAttribute("carritoTotal", carritoService.calcularTotal(carrito));
+            BigDecimal montoColones = carritoService.calcularTotal(carrito);
+            double montoDolares = constanteService.pasarADolar(montoColones);
+            model.addAttribute("carritoTotal", montoColones);
+            model.addAttribute("totalDolares", montoDolares);
             model.addAttribute("listaItems", carrito);
 
             // 5. Retornar el fragmento HTML
